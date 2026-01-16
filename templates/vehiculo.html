@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Mi Vehículo{% endblock %}
+
+{% block content %}
+    <div class="page-card">
+        <h2>Mi Vehículo</h2>
+        <p>Aquí podés ver el estado de tu vehículo.</p>
+
+        {% if vehiculo %}
+            <p><strong>Patente:</strong> {{ vehiculo.patente }}</p>
+            <p><strong>Estado:</strong> {{ vehiculo.estado }}</p>
+        {% else %}
+            <p>No hay vehículo asignado.</p>
+        {% endif %}
+
+        <a href="/logout">Cerrar sesión</a>
+    </div>
+{% endblock %}

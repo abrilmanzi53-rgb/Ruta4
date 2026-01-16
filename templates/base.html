@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}RUTA 4{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/servicios">Servicios</a>
+        <a href="/contacto">Contacto</a>
+        {% if session.get("user_id") %}
+            <a href="/vehiculo">Mi Vehículo</a>
+            <a href="/logout">Salir</a>
+        {% else %}
+            <a href="/registro">Registro</a>
+            <a href="/login">Login</a>
+        {% endif %}
+    </nav>
+</head>
+<body>
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>© 2026 Ruta 4 Taller de Carrocería y Pintura</p>
+</footer>
+
+</body>
+</html>
